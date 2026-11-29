@@ -49,7 +49,7 @@ const album = [
   },
   {
     "id": 42,
-    "title": "Mate con escudo y bombilla",
+    "title": "Mate con iniciales y bombilla",
     "category": "Mates",
     "ref": "IMG-20260808-WA0102"
   },
@@ -109,7 +109,7 @@ const album = [
   },
   {
     "id": 6,
-    "title": "Aplique con piedra oscura",
+    "title": "Detalle de las dos bolas",
     "category": "Bombillas",
     "ref": "IMG-20260808-WA0085"
   },
@@ -241,7 +241,7 @@ const album = [
   },
   {
     "id": 36,
-    "title": "Mate con escudo frontal",
+    "title": "Iniciales en medallón ovalado",
     "category": "Mates",
     "ref": "IMG-20260808-WA0061"
   },
@@ -277,7 +277,7 @@ const album = [
   },
   {
     "id": 43,
-    "title": "Mate con aplique central",
+    "title": "Detalle del ancla y el timón",
     "category": "Mates",
     "ref": "IMG-20260808-WA0118"
   },
@@ -335,4 +335,25 @@ const album = [
     "category": "Sujetadores",
     "ref": "IMG-20260808-WA0110"
   }
+];
+
+const models = [
+  {id: 'mate-sin-iniciales', title: 'Mate sin iniciales', views: [31, 34, 33, 32]},
+  {id: 'mate-iniciales', title: 'Mate con iniciales', views: [41, 36, 42, 35, 37]},
+  {id: 'mate-nombre', title: 'Mate con nombre', views: [38, 39, 40]},
+  {id: 'mate-escudo', title: 'Mate con escudo', aliases: 'logo emblema', views: [47, 46]},
+  {id: 'mate-nautico', title: 'Mate con motivo náutico', aliases: 'logo ancla timón', views: [43, 44, 45]},
+  {id: 'bombilla-una-bola', title: 'Bombilla con una bola', aliases: 'una esfera un redondo 1 bola', views: [2, 8, 19, 7, 10, 3, 17, 16, 9, 15, 18, 20, 21, 22, 23, 24]},
+  {id: 'bombilla-dos-bolas', title: 'Bombilla con dos bolas', aliases: 'dos esferas dos redondos 2 bolas', views: [6, 5, 1, 4, 0]},
+  {id: 'bombilla-lisa', title: 'Bombilla sin bolas', aliases: 'lisa sin esfera sin redondos', views: [12, 11, 13, 14]},
+  {id: 'joya-doble-aro', title: 'Pieza de doble aro', views: [30]},
+  {id: 'hebilla-alas', title: 'Hebilla de alas', views: [28]},
+  {id: 'hebilla-iniciales', title: 'Hebilla con iniciales', views: [27]},
+  {id: 'hebilla-floral', title: 'Hebilla floral', views: [29]},
+  {id: 'rastra-labrada', title: 'Rastra de eslabones labrados', views: [51]},
+  {id: 'rastra-ecuestre', title: 'Rastra con motivo ecuestre', views: [52]},
+  {id: 'poncho-claro', title: 'Poncho de guardas claras', views: [48]},
+  {id: 'poncho-bordo', title: 'Poncho con vivos bordó', views: [49, 50]},
+  {id: 'sujetador-iniciales', title: 'Sujetador con iniciales', views: [53, 55, 54, 56]},
+  {id: 'juego-iniciales', title: 'Juego de accesorios con iniciales', views: [25]}
 ];

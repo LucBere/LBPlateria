@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#122e2b">
-  <meta name="description" content="Explorá el álbum de LBPlateria. Mates, bombillas, joyería y accesorios en detalle.">
-  <title>LBPlateria · Catálogo de platería</title>
+  <meta name="description" content="Explorá los modelos de LB Platería y descubrí cada pieza en detalle.">
+  <title>LB Platería · Catálogo por modelos</title>
   <link rel="icon" href="marca.svg" type="image/svg+xml">
   <link rel="preload" href="atelier.webp" as="image">
   <link rel="preload" href="fotos/pieza-31.webp" as="image">
@@ -26,39 +26,37 @@
   </svg>
   <a class="skip" href="#catalogo">Saltar al catálogo</a>
   <header><div class="bar wrap">
-    <a class="brand" href="#inicio" aria-label="LBPlateria, inicio"><img src="marca.svg" alt="" width="40" height="44"><span>LBPlateria</span></a>
-    <nav id="nav" aria-label="Navegación principal"><a href="#catalogo" data-cat="Todas">Catálogo</a><a href="#catalogo" data-cat="Mates">Mates</a><a href="#catalogo" data-cat="Bombillas">Bombillas</a><a href="#catalogo" data-cat="Joyería">Joyería</a></nav>
-    <div class="head-actions"><button id="saved" class="saved"><svg><use href="#bookmark"/></svg><span>Guardadas</span><b id="saved-count">0</b></button><button id="nav-toggle" class="icon mobile" aria-label="Abrir menú" aria-controls="nav" aria-expanded="false"><svg><use href="#menu"/></svg></button></div>
+    <a class="brand" href="#inicio" aria-label="LBPlateria, inicio"><img src="marca.svg" alt="" width="62" height="62"><span>Platería</span></a>
+    <nav id="nav" aria-label="Navegación principal"><a href="#catalogo">Catálogo</a><a href="#catalogo/mates">Mates</a><a href="#catalogo/bombillas">Bombillas</a><a href="#catalogo/joyeria">Joyería</a></nav>
+    <div class="head-actions"><button id="saved" class="saved"><svg><use href="#bookmark"/></svg><span>Guardados</span><b id="saved-count">0</b></button><button id="nav-toggle" class="icon mobile" aria-label="Abrir menú" aria-controls="nav" aria-expanded="false"><svg><use href="#menu"/></svg></button></div>
   </div></header>
   <main id="inicio">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-content wrap"><div class="hero-copy">
-        <p class="eyebrow hero-eyebrow"><span></span> Platería artesanal</p>
-        <h1 id="hero-title">Platería con<br><em>carácter.</em></h1>
-        <p class="intro">Mates, bombillas y joyería. Un recorrido por los detalles que distinguen a cada pieza.</p>
-        <a href="#catalogo" class="cta" data-cat="Todas"><svg><use href="#grid"/></svg>Explorar catálogo</a>
+        <h1 id="hero-title"><img src="marca.svg" alt="LB" width="152" height="152"><span>Platería</span></h1>
+        <p class="intro">Mates, bombillas y joyería artesanal. Elegí un modelo y recorré sus detalles.</p>
+        <a href="#catalogo" class="cta"><svg><use href="#grid"/></svg>Explorar catálogo</a>
       </div></div>
       <button id="hero-art" class="hero-art" aria-label="Ver mate con virola trenzada"><img id="hero-img" src="fotos/pieza-31.webp" alt="Mate marrón con virola trenzada y pie de metal"></button>
       <div class="hero-foot wrap"><div class="slides" aria-label="Fotos destacadas"><span id="slide-no">01</span><div id="slide-buttons"></div><span>03</span></div><button id="hero-caption" class="hero-caption"><span class="caption-line"></span><span id="caption-name">Mate con virola trenzada</span><svg><use href="#zoom"/></svg></button></div>
     </section>
     <section id="catalogo" class="catalog wrap" aria-labelledby="catalog-title">
-      <div class="catalog-heading"><div><p class="eyebrow ink"><span></span> La colección</p><h2 id="catalog-title">El catálogo</h2></div>
-        <label class="search"><svg><use href="#search"/></svg><input id="query" type="search" placeholder="Buscar en el catálogo" aria-label="Buscar en el catálogo"></label>
+      <nav id="breadcrumbs" class="breadcrumbs" aria-label="Ruta del catálogo" hidden></nav><div class="catalog-heading"><div><p class="eyebrow ink"><span></span> La colección</p><h2 id="catalog-title" tabindex="-1">El catálogo</h2></div>
+        <label class="search"><svg><use href="#search"/></svg><input id="query" type="search" placeholder="Buscar modelos" aria-label="Buscar modelos"></label>
       </div>
-      <div id="filters" class="filters" aria-label="Filtrar por categoría"></div>
+
       <p id="result-count" class="sr-only" aria-live="polite"></p>
       <div class="cards" id="cards"></div>
       <div id="empty" hidden><h3 id="empty-title"></h3><p id="empty-copy"></p><button class="outline" id="reset">Ver todo el catálogo</button></div>
-      <div class="more"><span id="progress"></span><button class="outline" id="more">Ver más fotografías</button></div>
+
     </section>
   </main>
-  <footer><div class="wrap footer-inner"><a class="brand" href="#inicio"><img src="marca.svg" alt="" width="34" height="38"><span>LBPlateria</span></a><a href="#inicio">Volver al inicio</a></div></footer>
+  <footer><div class="wrap footer-inner"><a class="brand" href="#inicio" aria-label="LB Platería, inicio"><img src="marca.svg" alt="" width="46" height="46"><span>Platería</span></a><a href="#inicio">Volver al inicio</a></div></footer>
   <dialog id="viewer" aria-labelledby="view-title">
     <div class="detail"><div class="view-stage"><img id="view-image" alt=""><div class="view-modes"><button id="studio-mode" aria-pressed="true">Sin fondo</button><button id="original-mode" aria-pressed="false">Foto original</button></div></div>
-    <div class="view-info"><p class="eyebrow ink" id="view-cat"></p><h2 id="view-title"></h2><p id="view-ref"></p><p class="retouch-note">La vista sin fondo está retocada con IA. Podés ver los detalles en la foto original.</p><button class="outline" id="view-save"><svg><use href="#bookmark"/></svg><span></span></button>
-    <div class="view-nav"><button class="icon" id="prev-photo" aria-label="Foto anterior"><svg><use href="#prev"/></svg></button><span id="view-index"></span><button class="icon" id="next-photo" aria-label="Foto siguiente"><svg><use href="#next"/></svg></button></div></div>
+    <div class="view-info"><p class="eyebrow ink" id="view-cat"></p><h2 id="view-title"></h2><p id="view-ref" aria-live="polite"></p><p class="retouch-note">La vista sin fondo está retocada con IA. Podés ver los detalles en la foto original.</p><button class="outline" id="view-save"><svg><use href="#bookmark"/></svg><span></span></button>
+    <div class="view-nav"><button class="icon" id="prev-photo" aria-label="Foto anterior"><svg><use href="#prev"/></svg></button><span id="view-index" aria-live="polite"></span><button class="icon" id="next-photo" aria-label="Foto siguiente"><svg><use href="#next"/></svg></button></div></div>
     <button id="close-view" class="icon close" aria-label="Cerrar ficha" autofocus><svg><use href="#close"/></svg></button></div>
   </dialog>
 </body>
 </html>
-

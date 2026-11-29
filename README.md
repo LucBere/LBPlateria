@@ -1,6 +1,6 @@
 # LBPlateria
 
-Catálogo de 56 fotografías de mates, bombillas, joyería y accesorios. Cada ficha incluye una vista sin fondo y la foto original.
+Catálogo de mates, bombillas, joyería y accesorios agrupados por modelo. Las fichas reúnen las distintas vistas de cada diseño y permiten alternar entre el recorte y la foto original.
 
 Para abrir el catálogo, descargá el repositorio y abrí [dist/index.html](dist/index.html) en tu navegador. Funciona sin instalación.
 
