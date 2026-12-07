@@ -4,59 +4,136 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#122e2b">
-  <meta name="description" content="Explorá los modelos de LB Platería y descubrí cada pieza en detalle.">
-  <title>LB Platería · Catálogo por modelos</title>
+  <meta name="description" content="LB Platería: mates personalizados, bombillas y platería artesanal en Corrientes. Diseñá tu mate y pedilo por WhatsApp.">
+  <title>LB Platería · Mates y platería artesanal</title>
   <link rel="icon" href="marca.svg" type="image/svg+xml">
-  <link rel="preload" href="atelier.webp" as="image">
-  <link rel="preload" href="fotos/pieza-31.webp" as="image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilo.css">
   <script src="album.js" defer></script>
-  <script src="catalogo.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6.5 4.5h11v16l-5.5-4-5.5 4z"/></symbol>
-    <symbol id="grid" viewBox="0 0 24 24"><rect x="3.8" y="3.8" width="6" height="6" rx=".4"/><rect x="14.2" y="3.8" width="6" height="6" rx=".4"/><rect x="3.8" y="14.2" width="6" height="6" rx=".4"/><rect x="14.2" y="14.2" width="6" height="6" rx=".4"/></symbol>
-    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.3" cy="10.3" r="6.3"/><path d="m15.1 15.1 5.3 5.3"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
-    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
-    <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
-    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
-    <symbol id="zoom" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.2-4.1A8 8 0 1 1 8.3 19z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.5-2.3-1.8-2.8-2.8l.8-1-1-2z" fill="currentColor" stroke="none"/></symbol>
   </svg>
-  <a class="skip" href="#catalogo">Saltar al catálogo</a>
-  <header><div class="bar wrap">
-    <a class="brand" href="#inicio" aria-label="LBPlateria, inicio"><img src="marca.svg" alt="" width="62" height="62"><span>Platería</span></a>
-    <nav id="nav" aria-label="Navegación principal"><a href="#catalogo">Catálogo</a><a href="#catalogo/mates">Mates</a><a href="#catalogo/bombillas">Bombillas</a><a href="#catalogo/joyeria">Joyería</a></nav>
-    <div class="head-actions"><button id="saved" class="saved"><svg><use href="#bookmark"/></svg><span>Guardados</span><b id="saved-count">0</b></button><button id="nav-toggle" class="icon mobile" aria-label="Abrir menú" aria-controls="nav" aria-expanded="false"><svg><use href="#menu"/></svg></button></div>
+  <a class="skip" href="#galeria">Saltar a la galería</a>
+
+  <header id="top"><div class="bar wrap">
+    <a class="brand" href="#inicio" aria-label="LB Platería, inicio"><img src="marca.svg" alt="" width="52" height="52"><span>Platería</span></a>
+    <nav id="nav" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#estilos">Estilos</a>
+      <a href="#galeria">Galería</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="head-actions">
+      <a class="wa-pill" data-wa href="https://wa.me/5493794693058" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+      <button id="nav-toggle" class="icon mobile" aria-label="Abrir menú" aria-controls="nav" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+    </div>
   </div></header>
-  <main id="inicio">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-content wrap"><div class="hero-copy">
-        <h1 id="hero-title"><img src="marca.svg" alt="LB" width="152" height="152"><span>Platería</span></h1>
-        <p class="intro">Mates, bombillas y joyería artesanal. Elegí un modelo y recorré sus detalles.</p>
-        <a href="#catalogo" class="cta"><svg><use href="#grid"/></svg>Explorar catálogo</a>
-      </div></div>
-      <button id="hero-art" class="hero-art" aria-label="Ver mate con virola trenzada"><img id="hero-img" src="fotos/pieza-31.webp" alt="Mate marrón con virola trenzada y pie de metal"></button>
-      <div class="hero-foot wrap"><div class="slides" aria-label="Fotos destacadas"><span id="slide-no">01</span><div id="slide-buttons"></div><span>03</span></div><button id="hero-caption" class="hero-caption"><span class="caption-line"></span><span id="caption-name">Mate con virola trenzada</span><svg><use href="#zoom"/></svg></button></div>
-    </section>
-    <section id="catalogo" class="catalog wrap" aria-labelledby="catalog-title">
-      <nav id="breadcrumbs" class="breadcrumbs" aria-label="Ruta del catálogo" hidden></nav><div class="catalog-heading"><div><p class="eyebrow ink"><span></span> La colección</p><h2 id="catalog-title" tabindex="-1">El catálogo</h2></div>
-        <label class="search"><svg><use href="#search"/></svg><input id="query" type="search" placeholder="Buscar modelos" aria-label="Buscar modelos"></label>
+
+  <main>
+    <section id="inicio" class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid wrap">
+        <div class="hero-copy">
+          <p class="eyebrow light"><span></span> Platería artesanal · Corrientes</p>
+          <h1 id="hero-title">Mates y platería,<br><em>hechos a mano.</em></h1>
+          <p class="intro">Calabazas, virolas y bombillas trabajadas pieza por pieza en nuestro taller.</p>
+          <a class="cta ghost" href="#galeria">Ver nuestros trabajos</a>
+        </div>
+
+        <div class="stage-wrap">
+          <div class="stage"><img src="fotos/pieza-31.webp" alt="Mate de calabaza con virola y pie de alpaca, hecho por LB Platería"></div>
+        </div>
       </div>
+    </section>
 
-      <p id="result-count" class="sr-only" aria-live="polite"></p>
-      <div class="cards" id="cards"></div>
-      <div id="empty" hidden><h3 id="empty-title"></h3><p id="empty-copy"></p><button class="outline" id="reset">Ver todo el catálogo</button></div>
+    <section id="estilos" class="styles wrap" aria-labelledby="styles-title">
+      <p class="eyebrow"><span></span> Cómo trabajamos</p>
+      <h2 id="styles-title">Cada mate se hace a pedido</h2>
+      <p class="lead">No vendemos modelos cerrados: lo personalizamos con vos. Estos son los cuatro estilos que más nos piden.</p>
+      <div class="style-cards" id="style-cards"></div>
+    </section>
 
+    <section id="galeria" class="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <p class="eyebrow"><span></span> Nuestros trabajos</p>
+        <h2 id="gallery-title">Galería</h2>
+        <p class="lead">Todo lo que sale del taller. Tocá una foto para verla grande.</p>
+      </div>
+      <div class="tabs-bar"><div class="wrap">
+        <div class="tabs" id="tabs" role="tablist" aria-label="Categorías"></div>
+        <div class="subtabs" id="subtabs" role="group" aria-label="Estilo de mate" hidden></div>
+      </div></div>
+      <div class="wrap">
+        <p id="gallery-count" class="count" aria-live="polite"></p>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <section class="workshop" aria-labelledby="workshop-title">
+      <div class="wrap workshop-inner">
+        <p class="eyebrow light"><span></span> El taller</p>
+        <h2 id="workshop-title">Alpaca y plata trabajadas pieza por pieza</h2>
+        <p>Soldamos, cincelamos y pulimos cada virola, bombilla y hebilla en nuestro taller de Corrientes. Si tenés una idea, la dibujamos juntos.</p>
+        <a class="cta" data-wa href="https://wa.me/5493794693058" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Contanos tu idea</a>
+      </div>
+    </section>
+
+    <section id="contacto" class="contact wrap" aria-labelledby="contact-title">
+      <p class="eyebrow"><span></span> Contacto</p>
+      <h2 id="contact-title">Visitanos o escribinos</h2>
+      <div class="contact-grid">
+        <div class="contact-list">
+          <a class="contact-item" data-wa href="https://wa.me/5493794693058" target="_blank" rel="noopener">
+            <span class="ci-icon wa"><svg><use href="#i-wa"/></svg></span>
+            <span><small>WhatsApp</small><strong>+54 9 3794 69-3058</strong><em>Pedidos y consultas</em></span>
+          </a>
+          <a class="contact-item" href="https://www.instagram.com/lbplateria" target="_blank" rel="noopener">
+            <span class="ci-icon ig"><svg><use href="#i-ig"/></svg></span>
+            <span><small>Instagram</small><strong>@lbplateria</strong><em>Mirá los trabajos nuevos</em></span>
+          </a>
+          <a class="contact-item" href="https://www.google.com/maps/dir/?api=1&amp;destination=9+de+Julio+1778,+Corrientes,+Argentina" target="_blank" rel="noopener">
+            <span class="ci-icon pin"><svg><use href="#i-pin"/></svg></span>
+            <span><small>Local</small><strong>9 de Julio 1778</strong><em>Corrientes, Argentina · Cómo llegar</em></span>
+          </a>
+        </div>
+        <div class="map">
+          <iframe title="Mapa: LB Platería, 9 de Julio 1778, Corrientes" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=9%20de%20Julio%201778%2C%20Corrientes%2C%20Argentina&amp;z=17&amp;output=embed"></iframe>
+        </div>
+      </div>
     </section>
   </main>
-  <footer><div class="wrap footer-inner"><a class="brand" href="#inicio" aria-label="LB Platería, inicio"><img src="marca.svg" alt="" width="46" height="46"><span>Platería</span></a><a href="#inicio">Volver al inicio</a></div></footer>
-  <dialog id="viewer" aria-labelledby="view-title">
-    <div class="detail"><div class="view-stage"><img id="view-image" alt=""><div class="view-modes"><button id="studio-mode" aria-pressed="true">Sin fondo</button><button id="original-mode" aria-pressed="false">Foto original</button></div></div>
-    <div class="view-info"><p class="eyebrow ink" id="view-cat"></p><h2 id="view-title"></h2><p id="view-ref" aria-live="polite"></p><p class="retouch-note">La vista sin fondo está retocada con IA. Podés ver los detalles en la foto original.</p><button class="outline" id="view-save"><svg><use href="#bookmark"/></svg><span></span></button>
-    <div class="view-nav"><button class="icon" id="prev-photo" aria-label="Foto anterior"><svg><use href="#prev"/></svg></button><span id="view-index" aria-live="polite"></span><button class="icon" id="next-photo" aria-label="Foto siguiente"><svg><use href="#next"/></svg></button></div></div>
-    <button id="close-view" class="icon close" aria-label="Cerrar ficha" autofocus><svg><use href="#close"/></svg></button></div>
+
+  <footer><div class="wrap footer-inner">
+    <a class="brand" href="#inicio" aria-label="LB Platería, inicio"><img src="marca.svg" alt="" width="40" height="40"><span>Platería</span></a>
+    <p>9 de Julio 1778 · Corrientes, Argentina</p>
+    <a href="#top">Volver arriba ↑</a>
+  </div></footer>
+
+  <a class="wa-float" data-wa href="https://wa.me/5493794693058" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+  <dialog id="viewer" aria-label="Foto ampliada">
+    <div class="lb">
+      <button id="lb-close" class="lb-btn lb-close" aria-label="Cerrar"><svg><use href="#i-close"/></svg><span>Volver a la galería</span></button>
+      <button id="lb-prev" class="lb-btn lb-arrow prev" aria-label="Foto anterior"><svg><use href="#i-prev"/></svg></button>
+      <figure><img id="lb-img" alt=""><figcaption><span id="lb-cat"></span><strong id="lb-title"></strong></figcaption></figure>
+      <button id="lb-next" class="lb-btn lb-arrow next" aria-label="Foto siguiente"><svg><use href="#i-next"/></svg></button>
+      <div class="lb-foot">
+        <div class="lb-thumbs" id="lb-thumbs"></div>
+        <a id="lb-ask" class="cta small" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Consultar por esta pieza</a>
+      </div>
+    </div>
   </dialog>
 </body>
 </html>
