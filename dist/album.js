@@ -55,7 +55,7 @@ const album = [
   },
   {
     "id": 8,
-    "title": "Bombilla con filtro ovalado",
+    "title": "Fina con boquilla labrada",
     "category": "Bombillas",
     "ref": "IMG-20260808-WA0126"
   },
@@ -79,19 +79,19 @@ const album = [
   },
   {
     "id": 1,
-    "title": "Bombilla con detalle central",
+    "title": "Dos bolas con iniciales",
     "category": "Bombillas",
     "ref": "IMG-20260808-WA0044"
   },
   {
     "id": 2,
-    "title": "Boquilla curva con aplique",
+    "title": "Curva de una bola",
     "category": "Bombillas",
     "ref": "IMG-20260808-WA0051"
   },
   {
     "id": 3,
-    "title": "Bombilla de boquilla recta",
+    "title": "Recta de una bola",
     "category": "Bombillas",
     "ref": "IMG-20260808-WA0068"
   },
@@ -127,7 +127,7 @@ const album = [
   },
   {
     "id": 10,
-    "title": "Relieve en el cuello",
+    "title": "Una bola con iniciales",
     "category": "Bombillas",
     "ref": "IMG-20260808-WA0130"
   },
@@ -139,13 +139,13 @@ const album = [
   },
   {
     "id": 12,
-    "title": "Bombilla de caña curva",
+    "title": "Lisa curva, sin bola",
     "category": "Bombillas",
     "ref": "IMG-20260808-WA0135"
   },
   {
     "id": 13,
-    "title": "Boquilla recta en detalle",
+    "title": "Lisa recta, sin bola",
     "category": "Bombillas",
     "ref": "IMG-20260808-WA0137"
   },
@@ -163,7 +163,7 @@ const album = [
   },
   {
     "id": 16,
-    "title": "Bombilla de extremo ovalado",
+    "title": "Labrada con filtro de cuchara",
     "category": "Bombillas",
     "ref": "IMG-20260808-WA0147"
   },
@@ -175,7 +175,7 @@ const album = [
   },
   {
     "id": 18,
-    "title": "Relieve visto de perfil",
+    "title": "Labrada con iniciales",
     "category": "Bombillas",
     "ref": "IMG-20260808-WA0151"
   },

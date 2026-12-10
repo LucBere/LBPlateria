@@ -4,15 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#122e2b">
-  <meta name="description" content="LB Platería: mates personalizados, bombillas y platería artesanal en Corrientes. Diseñá tu mate y pedilo por WhatsApp.">
+  <meta name="description" content="LB Platería: mates personalizados, bombillas y platería artesanal en Corrientes. Mates de alpaca desde $69.000. Pedilo por WhatsApp o visitanos en 9 de Julio 1778.">
   <title>LB Platería · Mates y platería artesanal</title>
   <link rel="icon" href="marca.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="inicio.css">
+  <link rel="preload" as="image" href="media/inicio.jpg">
   <script src="album.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="inicio.js" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -28,10 +31,11 @@
   <a class="skip" href="#galeria">Saltar a la galería</a>
 
   <header id="top"><div class="bar wrap">
-    <a class="brand" href="#inicio" aria-label="LB Platería, inicio"><img src="marca.svg" alt="" width="52" height="52"><span>Platería</span></a>
+    <a class="brand logo" href="#inicio" aria-label="LB Platería, inicio">LB PLATERIA</a>
     <nav id="nav" aria-label="Navegación principal">
       <a href="#inicio">Inicio</a>
-      <a href="#estilos">Estilos</a>
+      <a href="#como">Cómo se hace</a>
+      <a href="#precios">Precios</a>
       <a href="#galeria">Galería</a>
       <a href="#contacto">Contacto</a>
     </nav>
@@ -42,18 +46,86 @@
   </div></header>
 
   <main>
-    <section id="inicio" class="hero" aria-labelledby="hero-title">
-      <div class="hero-grid wrap">
-        <div class="hero-copy">
-          <p class="eyebrow light"><span></span> Platería artesanal · Corrientes</p>
-          <h1 id="hero-title">Mates y platería,<br><em>hechos a mano.</em></h1>
-          <p class="intro">Calabazas, virolas y bombillas trabajadas pieza por pieza en nuestro taller.</p>
-          <a class="cta ghost" href="#galeria">Ver nuestros trabajos</a>
+    <section id="inicio" class="giro" aria-labelledby="hero-title">
+      <div class="giro-sticky">
+        <div class="giro-media">
+<video id="giro-video" muted loop playsinline preload="auto" poster="media/inicio.jpg" aria-label="Mate de alpaca en la playa y mate con el nombre Tere, hechos por LB Platería"><source src="media/inicio.mp4" type="video/mp4"></video>
         </div>
+        <div class="giro-shade" aria-hidden="true"></div>
+        <div class="giro-text wrap">
+          <div class="giro-step on">
+            <p class="eyebrow light"><span></span> Platería artesanal · Corrientes</p>
+            <h1 id="hero-title">Mates y platería,<br><em>hechos a mano.</em></h1>
+            <p>Calabazas, virolas y bombillas trabajadas pieza por pieza en nuestro taller.</p>
+          </div>
+          <div class="giro-step">
+            <p class="eyebrow light"><span></span> A pedido</p>
+            <h2>Con tu nombre<br><em>o tus iniciales.</em></h2>
+            <p>Cada mate se hace para vos: elegís la calabaza, la virola y lo que va grabado.</p>
+          </div>
+          <div class="giro-step">
+            <p class="eyebrow light"><span></span> Precios</p>
+            <h2>Mates de alpaca<br>desde <em>$69.000</em></h2>
+            <p>Con hasta 3 iniciales, $76.000.</p>
+            <a class="cta" data-wa data-wa-text="¡Hola LB Platería! Quiero pedir un mate de alpaca." href="https://wa.me/5493794693058" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Pedí el tuyo por WhatsApp</a>
+          </div>
+        </div>
+        <p class="giro-hint" aria-hidden="true">Conocé más <span>↓</span></p>
+        <div class="giro-bar" aria-hidden="true"><span id="giro-fill"></span></div>
+      </div>
+    </section>
 
-        <div class="stage-wrap">
-          <div class="stage"><img src="fotos/pieza-31.webp" alt="Mate de calabaza con virola y pie de alpaca, hecho por LB Platería"></div>
-        </div>
+    <section id="como" class="pasos" aria-labelledby="pasos-title">
+      <div class="wrap">
+        <p class="eyebrow"><span></span> Cómo se hace</p>
+        <h2 id="pasos-title">De la alpaca a tu mano</h2>
+        <p class="lead">Así nace cada pieza en nuestro taller de Corrientes.</p>
+        <ol class="pasos-list" id="pasos">
+          <li class="paso">
+            <div class="paso-media"><video muted loop playsinline preload="none" poster="media/paso-fuego.jpg" aria-label="Soldando bombillas con soplete"><source src="media/paso-fuego.mp4" type="video/mp4"></video></div>
+            <div class="paso-text"><span class="paso-n">01</span><h3>Se suelda a fuego</h3><p>Con soplete unimos cada parte. Así la bombilla queda firme para toda la vida.</p></div>
+          </li>
+          <li class="paso">
+            <div class="paso-media"><video muted loop playsinline preload="none" poster="media/paso-armado.jpg" aria-label="Armando una pieza con pinzas"><source src="media/paso-armado.mp4" type="video/mp4"></video></div>
+            <div class="paso-text"><span class="paso-n">02</span><h3>Se arma a mano</h3><p>Ajustamos cada detalle con pinza y paciencia, en la misma mesa de siempre.</p></div>
+          </li>
+          <li class="paso">
+            <div class="paso-media"><video muted loop playsinline preload="none" poster="media/paso-bombillas.jpg" aria-label="Bombillas terminadas sobre la mesa del taller"><source src="media/paso-bombillas.mp4" type="video/mp4"></video></div>
+            <div class="paso-text"><span class="paso-n">03</span><h3>Bombillas listas para cebar</h3><p>Lisas, de una bola o de dos. Cada una sale del taller revisada a mano.</p></div>
+          </li>
+          <li class="paso">
+            <div class="paso-media"><video muted loop playsinline preload="none" poster="media/paso-nombre.jpg" aria-label="Mate terminado con iniciales en la virola"><source src="media/paso-nombre.mp4" type="video/mp4"></video></div>
+            <div class="paso-text"><span class="paso-n">04</span><h3>Lleva tu nombre</h3><p>Al final le ponemos tu nombre, tus iniciales o el dibujo que quieras, y te lo entregamos listo para cebar.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="precios" class="precios wrap" aria-labelledby="precios-title">
+      <p class="eyebrow"><span></span> Precios</p>
+      <h2 id="precios-title">Precios desde</h2>
+      <p class="lead">Precios de referencia. Escribinos y te pasamos el valor exacto de lo que buscás.</p>
+      <div class="precio-cards">
+        <article class="precio-card">
+          <img src="media/precio-mate.webp" alt="Mate de alpaca con nombre" loading="lazy" width="720" height="900">
+          <div><h3>Mates de alpaca</h3><p class="precio">desde <strong>$69.000</strong></p><p class="nota">Con hasta 3 iniciales, $76.000.</p>
+          <a class="cta small" data-wa data-wa-text="¡Hola LB Platería! Quiero consultar por un mate de alpaca." href="https://wa.me/5493794693058" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Consultar</a></div>
+        </article>
+        <article class="precio-card">
+          <img src="media/precio-bombilla.webp" alt="Bombilla de alpaca con iniciales" loading="lazy" width="720" height="900">
+          <div><h3>Bombillas de alpaca</h3><p class="precio">desde <strong>$55.000</strong></p><p class="nota">Lisas, de una bola o de dos.</p>
+          <a class="cta small" data-wa data-wa-text="¡Hola LB Platería! Quiero consultar por una bombilla de alpaca." href="https://wa.me/5493794693058" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Consultar</a></div>
+        </article>
+        <article class="precio-card">
+          <img src="media/precio-aritos.webp" alt="Aritos plateados con piedras" loading="lazy" width="720" height="900">
+          <div><h3>Aritos</h3><p class="precio">desde <strong>$3.000</strong></p><p class="nota">Plateados, dorados y con piedras. Vení a elegirlos al local.</p>
+          <a class="cta small" data-wa data-wa-text="¡Hola LB Platería! Quiero consultar por aritos." href="https://wa.me/5493794693058" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Consultar</a></div>
+        </article>
+        <article class="precio-card">
+          <img src="media/precio-pulseras.webp" alt="Pulseras doradas" loading="lazy" width="720" height="900">
+          <div><h3>Pulseras</h3><p class="precio">desde <strong>$5.900</strong></p><p class="nota">Para regalar o para combinar con tus aritos.</p>
+          <a class="cta small" data-wa data-wa-text="¡Hola LB Platería! Quiero consultar por pulseras." href="https://wa.me/5493794693058" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Consultar</a></div>
+        </article>
       </div>
     </section>
 
@@ -116,7 +188,7 @@
   </main>
 
   <footer><div class="wrap footer-inner">
-    <a class="brand" href="#inicio" aria-label="LB Platería, inicio"><img src="marca.svg" alt="" width="40" height="40"><span>Platería</span></a>
+    <a class="brand logo" href="#inicio" aria-label="LB Platería, inicio">LB PLATERIA</a>
     <p>9 de Julio 1778 · Corrientes, Argentina</p>
     <a href="#top">Volver arriba ↑</a>
   </div></footer>

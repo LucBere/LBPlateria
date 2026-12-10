@@ -1,0 +1,78 @@
+/* ---------- Inicio: el mate gira con el scroll ---------- */
+.giro{position:relative;color:#fffaf0;background:radial-gradient(ellipse at 72% 45%,#26504a 0%,var(--green) 55%,#0b201d 100%)}
+.giro-sticky{position:relative;height:calc(100svh - 4.4rem);min-height:32rem;overflow:hidden}
+.giro-sticky:before{content:"";position:absolute;inset:0;background:url(atelier.webp) center/cover;opacity:.14;mix-blend-mode:luminosity}
+.giro-media{position:absolute;top:50%;right:max(1rem,calc((100% - 76rem)/2));transform:translateY(-50%);height:min(90%,48rem);aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#0b201d;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px rgba(217,196,154,.25)}
+.giro-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.giro-shade{display:none}
+.giro-text{position:relative;height:100%}
+.giro-step{position:absolute;top:50%;left:0;width:min(34rem,calc(100% - 30rem));transform:translateY(calc(-50% + 28px));opacity:0;visibility:hidden;transition:opacity .55s,transform .55s,visibility .55s}
+.giro-step.on{opacity:1;visibility:visible;transform:translateY(-50%)}
+.giro h1,.giro h2{font-size:clamp(2.5rem,5.4vw,4.4rem);line-height:1.02}
+.giro h1 em,.giro h2 em{color:var(--gold);font-style:italic}
+.giro-step p:not(.eyebrow){color:#d9e2dc;font-size:1.1rem;max-width:30rem;margin:1rem 0 1.5rem}
+.giro-hint{position:absolute;left:50%;bottom:1.4rem;transform:translateX(-50%);margin:0;font-size:.85rem;letter-spacing:.08em;color:var(--gold);transition:opacity .4s}
+.giro-hint span{display:inline-block;animation:bajar 1.6s ease-in-out infinite}
+@keyframes bajar{50%{transform:translateY(5px)}}
+.giro-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(217,196,154,.15)}
+.giro-bar span{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+
+/* ---------- Cómo se hace ---------- */
+.pasos{padding:5.5rem 0 3rem}
+.pasos-list{--fill:0;position:relative;list-style:none;margin:3rem 0 0;padding:0 0 0 4.5rem;display:grid;gap:4rem}
+.pasos-list:before,.pasos-list:after{content:"";position:absolute;left:1.35rem;top:.5rem;bottom:.5rem;width:2px;background:var(--line)}
+.pasos-list:after{background:var(--gold-ink);transform-origin:top;transform:scaleY(var(--fill))}
+.paso{display:grid;grid-template-columns:minmax(0,24rem) minmax(0,1fr);gap:2.5rem;align-items:center;opacity:.35;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.paso.visto{opacity:1;transform:none}
+.paso-media{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--stage);box-shadow:0 18px 40px rgba(23,44,39,.15)}
+.paso-media video{width:100%;height:100%;object-fit:cover;display:block}
+.paso-text{position:relative}
+.paso-n{position:absolute;left:-4.5rem;top:.1rem;display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:50%;background:var(--paper);border:2px solid var(--line);font:600 .85rem var(--body);color:var(--muted);z-index:1;transition:background .4s,color .4s,border-color .4s}
+.paso.visto .paso-n{background:var(--gold-ink);border-color:var(--gold-ink);color:#fff}
+.paso h3{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.1;margin:0 0 .6rem}
+.paso p{color:var(--muted);font-size:1.05rem;max-width:28rem;margin:0}
+
+/* ---------- Precios ---------- */
+.precios{padding:3rem 0 5rem}
+.precio-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem;margin-top:2.2rem}
+.precio-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.precio-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(23,44,39,.1)}
+.precio-card img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 60%}
+.precio-card>div{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;flex:1}
+.precio-card h3{font-size:1.4rem}
+.precio{margin:.3rem 0 0;color:var(--muted);font-size:.95rem}
+.precio strong{display:block;font:600 2rem/1.1 var(--display);color:var(--ink);letter-spacing:-.02em}
+.nota{margin:.4rem 0 1rem;color:var(--muted);font-size:.88rem;flex:1}
+.precio-card .cta{width:100%}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  .precio-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .giro-step{width:min(30rem,calc(100% - 22rem))}
+  .giro-media{height:min(80%,40rem)}
+}
+@media (max-width:760px){
+  .giro-media{inset:0;top:0;right:0;transform:none;height:auto;aspect-ratio:auto;border-radius:0;box-shadow:none}
+  .giro-shade{display:block;position:absolute;inset:0;background:linear-gradient(to top,rgba(8,24,21,.95) 0%,rgba(8,24,21,.75) 32%,rgba(8,24,21,0) 60%)}
+  .giro-step{top:auto;bottom:3.6rem;width:auto;right:0;transform:translateY(24px)}
+  .giro-step.on{transform:none}
+  .giro h1,.giro h2{font-size:2.3rem}
+  .giro-step p:not(.eyebrow){font-size:1rem;margin:.6rem 0 1rem}
+  .giro-hint{bottom:1rem}
+  .pasos{padding:4rem 0 2rem}
+  .pasos-list{padding-left:3rem;gap:2.8rem;margin-top:2rem}
+  .pasos-list:before,.pasos-list:after{left:.95rem}
+  .paso{grid-template-columns:1fr;gap:1rem}
+  .paso-n{left:-3rem;width:2rem;height:2rem;font-size:.72rem}
+  .paso-text{order:-1}
+  .paso h3{font-size:1.6rem;margin-bottom:.3rem}
+  .precio-cards{gap:.7rem}
+  .precio-card>div{padding:.8rem .8rem 1rem}
+  .precio-card h3{font-size:1.1rem}
+  .precio strong{font-size:1.5rem}
+  .nota{font-size:.8rem}
+  .precio-card .cta{padding:.55rem .6rem;font-size:.85rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .paso{opacity:1;transform:none}
+}

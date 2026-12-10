@@ -12,13 +12,30 @@ const mateStyles = [
   {key: 'dibujo', title: 'Con dibujo o escudo', text: 'Tu escudo, un club, un ancla o la figura que elijas.', cover: 47, ids: [47, 43, 45]}
 ];
 const bombillaTypes = [
-  {key: 'sin-bola', title: 'Simples, sin bola', ids: [12, 11, 13, 14]},
-  {key: 'una-bola', title: 'De una bola', ids: [2, 8, 19, 7, 10, 3, 17, 16, 9, 15, 18, 20, 21, 22, 23, 24]},
-  {key: 'dos-bolas', title: 'De dos bolas', ids: [6, 5, 1, 4, 0]}
+  // Un modelo por foto: las demás eran el mismo modelo desde otro ángulo
+  {key: 'sin-bola', title: 'Simples, sin bola', ids: [12, 13]},
+  {key: 'una-bola', title: 'De una bola', ids: [2, 3, 10, 16, 18, 8]},
+  {key: 'dos-bolas', title: 'De dos bolas', ids: [1]}
+];
+// Aritos y pulseras del local (fotos reales, sin recortar el fondo)
+const joya = (n, title, category) => ({id: 'j' + n, title, category, file: 'fotos/joyas/joya-' + String(n).padStart(2, '0') + '.webp'});
+const joyas = [
+  joya(15, 'Argollas con strass', 'Aritos'), joya(26, 'Colgantes de trébol', 'Aritos'), joya(36, 'Gotas turquesa', 'Aritos'),
+  joya(17, 'Argollas doradas', 'Aritos'), joya(27, 'Colgantes de estrella', 'Aritos'), joya(40, 'Flores rojas', 'Aritos'),
+  joya(22, 'Argollas labradas con corazón', 'Aritos'), joya(19, 'Colgantes de corazón', 'Aritos'), joya(34, 'Flores rosadas', 'Aritos'),
+joya(29, 'Colgantes de flor', 'Aritos'), joya(39, 'Flores azules', 'Aritos'),
+  joya(25, 'Argollas trenzadas', 'Aritos'),
+  joya(33, 'Pulseras doradas', 'Pulseras'), joya(41, 'Pulsera de cadena fina', 'Pulseras'), joya(42, 'Pulsera de corazones', 'Pulseras'),
+  joya(44, 'Exhibidor del local', 'Pulseras')
+];
+album.push(...joyas);
+const joyaTypes = [
+  {key: 'aritos', title: 'Aritos', ids: joyas.filter(p => p.category === 'Aritos').map(p => p.id)},
+  {key: 'pulseras', title: 'Pulseras', ids: joyas.filter(p => p.category === 'Pulseras').map(p => p.id)}
 ];
 // Subcategorías por pestaña
-const subgroups = {mates: mateStyles, bombillas: bombillaTypes};
-const subOf = new Map([...mateStyles, ...bombillaTypes].flatMap(s => s.ids.map(id => [id, s.key])));
+const subgroups = {mates: mateStyles, bombillas: bombillaTypes, joyas: joyaTypes};
+const subOf = new Map([...mateStyles, ...bombillaTypes, ...joyaTypes].flatMap(s => s.ids.map(id => [id, s.key])));
 const mateStyleOf = subOf;
 // Fotos repetidas que no se muestran
 const hidden = new Set([54, 56, 50]);
@@ -27,6 +44,7 @@ const groups = [
   {key: 'todo', title: 'Todo'},
   {key: 'mates', title: 'Mates', cats: ['Mates']},
   {key: 'bombillas', title: 'Bombillas', cats: ['Bombillas']},
+  {key: 'joyas', title: 'Aritos y pulseras', cats: ['Aritos', 'Pulseras']},
   {key: 'hebillas', title: 'Hebillas y rastras', cats: ['Hebillas', 'Rastras']},
   {key: 'accesorios', title: 'Accesorios', cats: ['Sujetadores', 'Cucharitas y accesorios', 'Joyería']},
   {key: 'ponchos', title: 'Ponchos', cats: ['Ponchos']}
@@ -37,14 +55,15 @@ const catLabel = {'Sujetadores': 'Sujetadores', 'Cucharitas y accesorios': 'Acce
 const photos = [
   ...mateStyles.flatMap(s => s.ids),
   ...bombillaTypes.flatMap(s => s.ids),
-  ...album.filter(p => p.category !== 'Mates' && p.category !== 'Bombillas' && !hidden.has(p.id)).map(p => p.id)
+  ...joyas.map(p => p.id),
+  ...album.filter(p => !['Mates', 'Bombillas', 'Aritos', 'Pulseras'].includes(p.category) && !hidden.has(p.id)).map(p => p.id)
 ].map(id => album.find(p => p.id === id)).filter(Boolean);
 
-const src = p => 'fotos/pieza-' + String(p.id).padStart(2, '0') + '.webp';
+const src = p => p.file || 'fotos/pieza-' + String(p.id).padStart(2, '0') + '.webp';
 
 /* ---------- Enlaces de WhatsApp genéricos ---------- */
 document.querySelectorAll('[data-wa]').forEach(a => {
-  a.href = waLink('¡Hola LB Platería! Quería hacer una consulta.');
+  a.href = waLink(a.dataset.waText || '¡Hola LB Platería! Quería hacer una consulta.');
 });
 
 /* ---------- Menú móvil ---------- */
@@ -98,7 +117,7 @@ function renderGallery() {
   const subs = subgroups[filter.group];
   $('subtabs').hidden = !subs;
   if (subs) {
-    $('subtabs').setAttribute('aria-label', filter.group === 'mates' ? 'Estilo de mate' : 'Tipo de bombilla');
+    $('subtabs').setAttribute('aria-label', {mates: 'Estilo de mate', bombillas: 'Tipo de bombilla', joyas: 'Aritos o pulseras'}[filter.group]);
     $('subtabs').replaceChildren(...[{key: null, title: filter.group === 'mates' ? 'Todos los estilos' : 'Todas'}, ...subs].map(s => {
       const b = document.createElement('button');
       b.textContent = s.title;
@@ -111,7 +130,7 @@ function renderGallery() {
   $('gallery-count').textContent = visible.length + (visible.length === 1 ? ' foto' : ' fotos');
   const cards = visible.map((p, i) => {
     const b = document.createElement('button');
-    b.className = 'tile';
+    b.className = p.file ? 'tile foto' : 'tile';
     b.style.setProperty('--d', Math.min(i, 16) * 25 + 'ms');
     const img = new Image();
     img.loading = 'lazy'; img.decoding = 'async'; img.alt = p.title; img.src = src(p);
@@ -122,6 +141,7 @@ function renderGallery() {
     return b;
   });
   $('grid').replaceChildren(...cards);
+  $('grid').classList.toggle('grande', filter.group === 'joyas');
 }
 renderGallery();
 
@@ -135,8 +155,13 @@ function labelFor(p) {
 function showPhoto(i) {
   current = (i + visible.length) % visible.length;
   const p = visible[current];
-  $('lb-img').src = src(p);
-  $('lb-img').alt = p.title;
+  const im = $('lb-img');
+  if (im.getAttribute('src') !== src(p)) {
+    im.classList.add('cambiando');
+    im.onload = () => im.classList.remove('cambiando');
+    im.src = src(p);
+  }
+  im.alt = p.title;
   $('lb-title').textContent = p.title;
   $('lb-cat').textContent = labelFor(p);
   $('lb-ask').href = waLink('¡Hola LB Platería! Me interesa esta pieza: ' + p.title + ' (' + labelFor(p) + ').');
@@ -161,13 +186,20 @@ function openViewer(i) {
   history.pushState({viewer: true}, '');
   showPhoto(i);
 }
+// Cierre suave: se desvanece y después se cierra
+function fadeClose() {
+  const d = $('viewer');
+  if (!d.open || d.classList.contains('saliendo')) return;
+  d.classList.add('saliendo');
+  setTimeout(() => { d.classList.remove('saliendo'); d.close(); }, 200);
+}
 function closeViewer() {
   if (!$('viewer').open) return;
   if (history.state && history.state.viewer) history.back();
-  else $('viewer').close();
+  else fadeClose();
 }
 $('viewer').addEventListener('close', () => document.body.classList.remove('locked'));
-window.addEventListener('popstate', () => { if ($('viewer').open) $('viewer').close(); });
+window.addEventListener('popstate', () => { if ($('viewer').open) fadeClose(); });
 $('lb-close').addEventListener('click', closeViewer);
 $('lb-prev').addEventListener('click', () => showPhoto(current - 1));
 $('lb-next').addEventListener('click', () => showPhoto(current + 1));
